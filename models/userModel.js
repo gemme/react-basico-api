@@ -7,6 +7,8 @@ const userSchema = new mongoose.Schema({
   dob: { type: Date, required: true },
   username: { type: String, required: true, unique: true },
   password: { type: String, required: true }
+}, {
+  timestamps: true
 });
 
 userSchema.pre('save', async function(next) {
